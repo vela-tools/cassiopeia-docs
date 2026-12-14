@@ -77,10 +77,13 @@ function rewrite(page, directory, tag) {
       // would always resolve to the newest version, whichever version the page
       // was synced into.
       .replace(new RegExp(`${SITE_DOCS}/([a-z0-9/-]+)`, 'g'), '../../$1.md')
-      // A bare filename is a file that lives only in the examples repository.
-      // It links to the tag, so it shows the file as it stood for this version.
-      .replace(/\]\(([a-z0-9_.-]+)\)/g, (whole, file) =>
-        SOURCE_FILE.test(file) ? `](${REPO_WEB}/blob/${tag}/examples/${directory}/${file})` : whole)
+      // A relative path to a file, beside the page or in a sibling example, is
+      // a file that lives only in the examples repository. It links to the tag,
+      // so it shows the file as it stood for this version.
+      .replace(/\]\(([a-z0-9_./-]+)\)/g, (whole, link) => {
+        const file = path.posix.normalize(path.posix.join(directory, link));
+        return SOURCE_FILE.test(file) && !file.startsWith('../') ? `](${REPO_WEB}/blob/${tag}/examples/${file})` : whole;
+      })
   );
 }
 
