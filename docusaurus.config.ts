@@ -10,7 +10,7 @@ const siteHome = `${siteUrl}${baseUrl}`;
 const asset = (path: string) => `${siteHome}${path}`;
 
 const tagline =
-  'Convert CSV, JSON, GeoJSON, KML/KMZ, XML, Shapefiles, GeoPackages, GRIB, NetCDF, and OGC SensorThings API data into validated, standards-compliant context data.';
+  'Convert CSV, JSON, GeoJSON, KML/KMZ, XML, Shapefiles, GeoPackages, GRIB, NetCDF, OGC SensorThings API data, and NGSI-v2 snapshots into validated, standards-compliant context data.';
 
 // Search keywords, used as the default <meta name="keywords"> and as the
 // fallback for pages that declare none of their own. NGSI-LD, FIWARE and the
@@ -28,6 +28,7 @@ const siteKeywords = [
   'Stellio',
   'CSV to NGSI-LD',
   'GeoJSON to NGSI-LD',
+  'NGSI-v2 to NGSI-LD',
   'linked data',
   'data transformation',
   'smart city data',
@@ -83,7 +84,7 @@ const structuredData = {
       applicationCategory: 'DeveloperApplication',
       applicationSubCategory: 'Data transformation',
       description:
-        'Cassiopeia turns CSV, JSON, GeoJSON, KML/KMZ, XML, ESRI Shapefiles, GeoPackages, GRIB, NetCDF and OGC SensorThings API data into validated NGSI-LD entities, then writes them to files or delivers them to a context broker.',
+        'Cassiopeia turns CSV, JSON, GeoJSON, KML/KMZ, XML, ESRI Shapefiles, GeoPackages, GRIB, NetCDF, OGC SensorThings API and NGSI-v2 data into validated NGSI-LD entities, then writes them to files or delivers them to a context broker.',
       operatingSystem: 'Linux, macOS, Windows',
       programmingLanguage: 'Rust',
       url: siteHome,
@@ -202,16 +203,16 @@ const config: Config = {
         // exist here.
         docsDir: [
           {
-            path: 'versioned_docs/version-1.3.1',
+            path: 'versioned_docs/version-1.4.0',
             routeBasePath: 'docs',
           },
         ],
         title: 'Cassiopeia',
         description: tagline,
-        version: '1.3.1',
+        version: '1.4.0',
         rootContent: [
           'Cassiopeia is an open-source (EUPL-1.2) command-line tool that turns CSV, JSON, GeoJSON,',
-          'KML/KMZ, XML, ESRI Shapefiles, GeoPackages, GRIB, NetCDF and OGC SensorThings API data',
+          'KML/KMZ, XML, ESRI Shapefiles, GeoPackages, GRIB, NetCDF, OGC SensorThings API and NGSI-v2 data',
           'into validated NGSI-LD entities, then writes them to files or delivers them to an NGSI-LD',
           'context broker.',
           '',
@@ -235,6 +236,8 @@ const config: Config = {
           'guides/mapping.md',
           'guides/templates.md',
           'guides/data-models.md',
+          'guides/mapping-migration.md',
+          'guides/mapping-v4.md',
           'guides/output.md',
           'guides/representations.md',
           'guides/validation.md',
@@ -276,8 +279,12 @@ const config: Config = {
           // them out of that contest; the matching sitemap exclusion below
           // stops the site advertising URLs it asks not to be indexed.
           versions: {
+            '1.4.0': {
+              label: 'v1.4.0',
+            },
             '1.3.1': {
               label: 'v1.3.1',
+              noIndex: true,
             },
             '1.3.0': {
               label: 'v1.3.0',
@@ -340,6 +347,7 @@ const config: Config = {
             '/docs/1.1.1/**',
             '/docs/1.2.0/**',
             '/docs/1.3.0/**',
+            '/docs/1.3.1/**',
           ],
         },
       } satisfies Preset.Options,
